@@ -9,6 +9,7 @@
         <UseWPF>true</UseWPF>
         <UseWindowsForms>false</UseWindowsForms>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <ApplicationIcon>app.ico</ApplicationIcon>
         <Platforms>x64</Platforms>
         <PlatformTarget>x64</PlatformTarget>
         <RootNamespace>DayZChatReader</RootNamespace>
@@ -21,6 +22,10 @@
         <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
         <PackageReference Include="System.Speech" Version="9.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="app.png" />
     </ItemGroup>
 
 </Project>
