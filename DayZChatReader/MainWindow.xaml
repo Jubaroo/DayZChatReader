@@ -1,0 +1,97 @@
+<Window x:Class="DayZChatReader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DayZChatReader"
+        mc:Ignorable="d"
+        Title="DayZ Chat Reader"
+        Height="720" Width="1100"
+        Background="#101418">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinWidth" Value="100"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#DDE6EC"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10,8" >
+            <Button x:Name="AttachButton" Content="Attach to DayZ" Click="OnAttachClicked"/>
+            <Button x:Name="DetachButton" Content="Detach" Click="OnDetachClicked" IsEnabled="False"/>
+            <Button x:Name="SetRegionButton" Content="Set Region" Click="OnSetRegionClicked" IsEnabled="False"/>
+            <Button x:Name="PauseButton" Content="Pause OCR" Click="OnPauseClicked" IsEnabled="False"/>
+            <CheckBox x:Name="TtsCheckBox" Content="Read Chat (TTS)" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="#DDE6EC" Click="OnTtsClicked"/>
+            <ComboBox x:Name="VoiceComboBox" Width="180" VerticalAlignment="Center" Margin="8,0,0,0" SelectionChanged="OnVoiceChanged" DisplayMemberPath="Name"/>
+            <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="12,0,4,0" Foreground="#7C8A95"/>
+            <TextBox x:Name="BlacklistTextBox" Width="160" VerticalAlignment="Center" ToolTip="Comma-separated keywords to filter out (e.g. [VPPAT], (Global))" LostFocus="OnBlacklistChanged" Background="#1C2228" Foreground="#DDE6EC" BorderBrush="#2A323A" Padding="4,2"/>
+        </StackPanel>
+
+        <!-- Content: live preview + chat log -->
+        <Grid Grid.Row="1" Margin="10,0,10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Live preview -->
+            <Border Grid.Column="0" Background="#000" BorderBrush="#2A323A" BorderThickness="1" Margin="0,0,5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Image x:Name="PreviewImage" Stretch="Uniform"/>
+                        <TextBlock x:Name="PreviewPlaceholder"
+                                   Text="No capture. Click 'Attach to DayZ' to begin."
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="#7C8A95" FontSize="14"/>
+                    </Grid>
+                    <Border Grid.Row="1" Background="#0E1216" BorderBrush="#2A323A" BorderThickness="0,1,0,0" Padding="6">
+                        <StackPanel>
+                            <TextBlock Text="Cropped chat region:" Foreground="#7C8A95" FontSize="11"/>
+                            <Image x:Name="CropPreviewImage" Stretch="Uniform" MaxHeight="160" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Chat log -->
+            <Border Grid.Column="1" Background="#161B20" BorderBrush="#2A323A" BorderThickness="1" Margin="5,0,0,0">
+                <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto" Padding="6">
+                    <ItemsControl x:Name="ChatList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,1">
+                                    <TextBlock Text="{Binding DisplayTime}" Foreground="#6F7C84" FontFamily="Consolas" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding Text}" Foreground="{Binding DisplayBrush}" TextWrapping="Wrap" FontFamily="Consolas"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Background="#1A2026" BorderBrush="#2A323A" BorderThickness="0,1,0,0" Padding="10,6">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="StatusText" Text="Ready" Margin="0,0,20,0"/>
+                <TextBlock x:Name="FrameStatsText" Text="" Foreground="#7C8A95"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
+ 
